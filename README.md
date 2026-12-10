@@ -22,7 +22,15 @@ Defined in [`manifest.yml`](./manifest.yml) and implemented in [`src/index.js`](
 3. **`rovo:mcp` (`sevzero-external-logs-mcp`)**
    - Exposes `fetch-external-logs` and `draft-confluence-rca` as Model Context Protocol (MCP) tools.
 4. **`webtrigger` (`sevzero-agent-trigger`)**
-   - Direct HTTP trigger (`index.triggerSevZeroAgent`) for CLI and automated testing when Rovo Chat UI is restricted on a workspace domain.
+   - Direct HTTP trigger (`index.triggerSevZeroAgent`) for CLI and automated end-to-end testing when Rovo Chat UI is unavailable or restricted on a workspace domain (tracked under Atlassian Marketplace support ticket **`ECOHELP-186466`**).
+
+---
+
+## Marketplace Support & Rovo UI Context (`ECOHELP-186466`)
+
+- **Ticket:** `ECOHELP-186466`
+- **Context:** While the Rovo agent (`rovo:agent`) and MCP server (`rovo:mcp`) are deployed and installed in Forge production, Rovo Chat UI visibility on the workspace domain required Atlassian Marketplace/Ecosystem support review under **`ECOHELP-186466`**.
+- **Production Verification Path:** The `sevzero-agent-trigger` Forge `webtrigger` invokes the exact same `fetchExternalLogs` (Datadog MCP action) and `draftConfluenceRca` (Confluence v2 API action) handlers on Forge Cloud, enabling deterministic end-to-end verification and demo execution.
 
 ---
 
